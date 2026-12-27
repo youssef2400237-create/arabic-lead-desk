@@ -27,10 +27,11 @@ test('a city we do not work in gives no points', () => {
 });
 
 test('the reply asks only for what is missing, and never for the budget', () => {
-  assert.deepEqual(missingFacts(best), []);
-  assert.deepEqual(missingFacts({ ...best, budgetSar: null }), []);
-  assert.deepEqual(missingFacts({ ...best, areaSqm: null }), ['المساحة التقريبية']);
-  assert.equal(missingFacts(nothing).length, 4);
+  assert.deepEqual(missingFacts(best, company), []);
+  assert.deepEqual(missingFacts({ ...best, budgetSar: null }, company), []);
+  assert.deepEqual(missingFacts({ ...best, areaSqm: null }, company), ['المساحة التقريبية']);
+  assert.deepEqual(missingFacts({ ...best, areaSqm: null, service: 'plumbing' }, company), []);
+  assert.equal(missingFacts(nothing, company).length, 4);
 });
 
 test('prices, discounts, deadlines, guarantees and links in a reply are noticed', () => {

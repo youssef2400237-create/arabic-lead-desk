@@ -32,7 +32,7 @@ npm start        # http://localhost:3000
 Then, in a second terminal:
 
 ```bash
-npm run demo     # sends nine made-up enquiries
+npm run demo     # sends ten made-up enquiries
 ```
 
 Log in with the `ADMIN_PASSWORD` line from `.env`.
@@ -89,7 +89,7 @@ To check that a request is genuine, compute the HMAC-SHA256 of `<X-Timestamp>.<r
 | Budget: 50,000 SAR or more, smaller | 15, 8 |
 | Start: within a month, within three months, later | 15, 10, 3 |
 
-Services, cities and the limits for strong and medium leads are in `config/company.json`. The points are in `src/scoring.js`.
+Services, cities and the limits for strong and medium leads are in `config/company.json`. A service with `"askArea": false`, such as plumbing, is not asked about its area. The points are in `src/scoring.js`.
 
 ## Safety
 

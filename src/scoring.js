@@ -33,11 +33,12 @@ export function scoreLead(facts, company) {
 }
 
 // Budget is left out on purpose: asking for it in the first reply puts people off
-export function missingFacts(facts) {
+export function missingFacts(facts, company) {
+  const service = company.services.find(({ id }) => id === facts.service);
   const missing = [];
   if (facts.service === 'unknown') missing.push('نوع العمل المطلوب');
   if (!facts.city) missing.push('المدينة والحي');
-  if (!facts.areaSqm) missing.push('المساحة التقريبية');
+  if (!facts.areaSqm && service?.askArea !== false) missing.push('المساحة التقريبية');
   if (facts.timeline === 'unknown') missing.push('الموعد المناسب للبدء');
   return missing;
 }

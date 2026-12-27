@@ -21,6 +21,7 @@ test('the demo rules read the sample enquiries correctly', async () => {
     ريم: { kind: 'enquiry', service: 'renovation', city: 'الخرج', areaSqm: 210, budgetSar: 95_000, timeline: 'later' },
     ماجد: { kind: 'enquiry', service: 'other', city: 'الرياض' },
     زائر: { kind: 'enquiry', service: 'full_finishing', city: 'الرياض', budgetSar: null },
+    منى: { kind: 'enquiry', service: 'plumbing', city: 'الرياض', areaSqm: null, timeline: 'within_month' },
   };
   assert.deepEqual(samples.map(({ name }) => name), Object.keys(expected));
   for (const [name, facts] of Object.entries(expected)) assert.partialDeepStrictEqual(await read(name), facts, name);

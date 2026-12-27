@@ -52,7 +52,7 @@ export function createPipeline({ store, ai, company, atOnce = 2, report = consol
   }
 
   async function writeReply(facts, name, note = '') {
-    const missing = missingFacts(facts);
+    const missing = missingFacts(facts, company);
     let reply = '';
     let problems = [];
     for (let draft = 0; draft < MAX_DRAFTS; draft += 1) {
