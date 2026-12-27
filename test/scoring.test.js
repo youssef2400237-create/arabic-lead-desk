@@ -34,10 +34,10 @@ test('the reply asks only for what is missing, and never for the budget', () => 
   assert.equal(missingFacts(nothing, company).length, 4);
 });
 
-test('prices, discounts, deadlines, guarantees and links in a reply are noticed', () => {
+test('prices, discounts, free offers, deadlines, guarantees and links in a reply are noticed', () => {
   const polite = 'مرحبًا نورة، وصلنا طلبك بخصوص الدهانات ونحتاج منك المساحة التقريبية. ';
   assert.deepEqual(replyWarnings(polite), []);
-  for (const promise of ['السعر ٥٠٠٠ ريال', 'التكلفة 20 ألف ريال', 'لك خصم خاص', 'أقل بنسبة 10%', 'ننتهي خلال 3 أسابيع', 'مع ضمان كامل', 'https://example.com']) {
+  for (const promise of ['السعر ٥٠٠٠ ريال', 'التكلفة 20 ألف ريال', 'لك خصم خاص', 'أقل بنسبة 10%', 'المعاينة مجانًا', 'التصميم من دون مقابل', 'ننتهي خلال 3 أسابيع', 'مع ضمان كامل', 'https://example.com']) {
     assert.equal(replyWarnings(polite + promise).length, 1, promise);
   }
 });

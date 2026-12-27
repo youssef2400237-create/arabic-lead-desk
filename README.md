@@ -13,7 +13,7 @@ The company and the customers in the pictures are made up.
 1. A website form, n8n, Make or any other tool sends it to `POST /api/enquiries`. A message that arrives twice is saved once.
 2. Phone numbers and email addresses are taken out of the text. The AI then fills in a fixed list of facts: service, city, district, area, budget and start date.
 3. Plain code turns the facts into a score out of 100, and the page shows the points behind it.
-4. The AI drafts a reply that asks only for what is missing. A second AI call checks the draft, and rules in code look for prices, discounts, deadlines, guarantees and links. A draft with a problem is rewritten once, and anything still wrong is shown to the employee.
+4. The AI drafts a reply that asks only for what is missing. A second AI call checks the draft, and rules in code look for prices, discounts, free offers, deadlines, guarantees and links. A draft with a problem is rewritten once, and anything still wrong is shown to the employee.
 5. The employee edits, approves or rejects the reply, or asks for a new draft.
 6. The approved text goes to a webhook you choose, which sends it by WhatsApp, SMS or email.
 
