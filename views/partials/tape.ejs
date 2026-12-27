@@ -1,0 +1,8 @@
+<svg class="tape" viewBox="0 0 100 12" preserveAspectRatio="none" role="img" aria-label="القوة <%= score %> من 100">
+  <rect class="tape-slot" width="100" height="12"/>
+  <% if (score > 0) { %>
+  <rect class="tape-blade" x="<%= 100 - score %>" width="<%= score %>" height="12"/>
+  <% for (let mark = step; mark < score; mark += step) { %><line class="tape-tick" x1="<%= 100 - mark %>" x2="<%= 100 - mark %>" y1="0" y2="<%= mark % 20 === 0 ? 8 : mark % 10 === 0 ? 5.5 : 3 %>" vector-effect="non-scaling-stroke"/><% } %>
+  <rect class="tape-hook" x="<%= 100 - score %>" width="0.8" height="12"/>
+  <% } %>
+</svg>

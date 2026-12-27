@@ -1,0 +1,46 @@
+<%- include('partials/head', { nav: 'leads' }) %>
+<h1>الطلبات</h1>
+<nav class="tabs" aria-label="حالة الطلب">
+  <% for (const [name, { label }] of Object.entries(labels.TABS)) { %>
+  <a href="/?tab=<%= name %>" <%- tab === name ? 'aria-current="page"' : '' %>><%= label %> <span><%= counts[name] %></span></a>
+  <% } %>
+  <a href="/?tab=all" <%- tab === 'all' ? 'aria-current="page"' : '' %>>الكل</a>
+</nav>
+<% if (busy) { %><p class="hint">تُقرأ الآن <%= busy === 1 ? 'رسالة واحدة' : `${busy} رسائل` %>. حدّث الصفحة بعد لحظات.</p><% } %>
+
+<% if (!leads.length) { %>
+<div class="empty">
+  <% if (!any) { %>
+  <p>لم يصل أي طلب بعد.</p>
+  <% if (aiMode === 'demo') { %><p>لتجربة البرنامج شغّل <code dir="ltr">npm run demo</code> في نافذة أخرى ثم حدّث الصفحة.</p><% } %>
+  <% } else if (tab === 'todo') { %>
+  <p>لا شيء بانتظارك. تظهر هنا الطلبات الجديدة بعد قراءتها.</p>
+  <% } else { %>
+  <p>لا توجد طلبات في هذا القسم.</p>
+  <% } %>
+</div>
+<% } else { %>
+<ul class="leads">
+  <% for (const lead of leads) { %>
+  <li>
+    <div class="leads-who">
+      <a href="/leads/<%= lead.id %>"><%= lead.name || `طلب ${lead.id}` %></a>
+      <span class="status status-<%= lead.status %>"><%= labels.STATUS[lead.status] %></span>
+    </div>
+    <p class="leads-what">
+      <strong><%= lead.kind && lead.kind !== 'enquiry' ? labels.KIND[lead.kind] : [serviceOf(lead), lead.city].filter(Boolean).join('، ') || 'لم تُحدد الخدمة' %></strong>
+      <%= lead.message.length > 110 ? `${lead.message.slice(0, 110)}…` : lead.message %>
+    </p>
+    <div class="leads-score">
+      <% if (lead.score !== null) { %>
+      <span><b><%= lead.score %></b> <%= labels.GRADE[lead.grade] %></span>
+      <%- include('partials/tape', { score: lead.score, step: 10 }) %>
+      <% } %>
+    </div>
+    <time datetime="<%= lead.created_at %>"><%= when(lead.created_at) %></time>
+  </li>
+  <% } %>
+</ul>
+<p class="hint"><a href="/leads.csv">تنزيل كل الطلبات في ملف إكسل</a></p>
+<% } %>
+<%- include('partials/foot') %>

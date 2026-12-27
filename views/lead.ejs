@@ -1,0 +1,106 @@
+<%- include('partials/head', { nav: 'leads' }) %>
+<% if (notice) { %><p class="notice" role="status"><%= notice %></p><% } %>
+<header class="lead-head">
+  <h1><%= lead.name || `طلب ${lead.id}` %></h1>
+  <span class="status status-<%= lead.status %>"><%= labels.STATUS[lead.status] %></span>
+  <p>
+    <% if (lead.phone) { %><a href="tel:<%= lead.phone %>" dir="ltr"><%= lead.phone %></a><% } else { %>من دون رقم هاتف<% } %>،
+    وصل <%= when(lead.created_at) %> من <bdi><%= lead.source %></bdi>
+    <% if (earlier.length) { %><br>راسلنا من قبل:
+      <% earlier.forEach((old, index) => { %><%= index ? '، ' : '' %><a href="/leads/<%= old.id %>">طلب <%= old.id %></a><% }) %>
+    <% } %>
+  </p>
+</header>
+
+<% if (lead.score !== null) { %>
+<section class="measure" aria-labelledby="measure-title">
+  <h2 id="measure-title"><%= lead.score %><span><%= labels.GRADE[lead.grade] %></span></h2>
+  <div class="measure-blade">
+    <%- include('partials/tape', { score: lead.score, step: 5 }) %>
+    <ol class="measure-scale" aria-hidden="true"><li>0</li><li>20</li><li>40</li><li>60</li><li>80</li><li>100</li></ol>
+  </div>
+  <ul class="measure-why">
+    <% for (const { points, text } of lead.score_reasons) { %>
+    <li class="<%= points ? '' : 'none' %>"><b><%= points %></b> <%= text %></li>
+    <% } %>
+  </ul>
+</section>
+<% } %>
+
+<div class="two">
+  <section class="said">
+    <h2>كلام العميل</h2>
+    <blockquote><%= lead.message || 'حُذفت البيانات الشخصية بعد انتهاء مدة الاحتفاظ.' %></blockquote>
+    <% if (lead.kind) { %>
+    <h3>ما فهمه البرنامج</h3>
+    <dl>
+      <% for (const [name, value] of [
+        ['النوع', labels.KIND[lead.kind]],
+        ['الخدمة', serviceOf(lead)],
+        ['المدينة', lead.city],
+        ['الحي', lead.district],
+        ['المساحة', lead.area_sqm && `${amount(lead.area_sqm)} متر مربع`],
+        ['الميزانية', lead.budget_sar && `${amount(lead.budget_sar)} ريال`],
+        ['موعد البدء', labels.TIMELINE[lead.timeline]],
+      ].filter(([, value]) => value || lead.kind === 'enquiry')) { %>
+      <div><dt><%= name %></dt><dd class="<%= value ? '' : 'none' %>"><%= value || 'لم يذكره' %></dd></div>
+      <% } %>
+    </dl>
+    <% } %>
+  </section>
+
+  <section class="answer">
+    <h2>الرد</h2>
+    <% if (blockers.length) { %>
+    <div class="alert" role="alert"><p>لم يُعتمد الرد:</p><ul><% for (const text of blockers) { %><li><%= text %></li><% } %></ul></div>
+    <% } %>
+    <% if (canDecide) { %>
+      <% if (lead.draft_problems.length && !blockers.length) { %>
+      <div class="care"><p>راجع قبل الاعتماد:</p><ul><% for (const text of lead.draft_problems) { %><li><%= text %></li><% } %></ul></div>
+      <% } %>
+      <% if (lead.status === 'manual') { %><p class="hint">لا توجد مسودة لهذا الطلب. اكتب الرد بنفسك.</p><% } %>
+      <form method="post" action="/leads/<%= lead.id %>/approve">
+        <label class="unseen" for="reply">نص الرد</label>
+        <textarea id="reply" name="reply" rows="8" maxlength="2000" required><%= reply %></textarea>
+        <button class="main">اعتماد الرد<%= sendingActive ? ' وإرساله' : '' %></button>
+      </form>
+      <div class="more">
+        <% if (lead.status === 'waiting') { %>
+        <details>
+          <summary>إعادة الصياغة</summary>
+          <form method="post" action="/leads/<%= lead.id %>/redraft">
+            <label for="note">ماذا تريد أن يتغير؟</label>
+            <input id="note" name="note" maxlength="500" placeholder="مثال: اسأله عن الدور والمصعد" required>
+            <button>أعد الصياغة</button>
+          </form>
+        </details>
+        <% } %>
+        <% if (lead.status === 'manual' && !lead.kind) { %>
+        <form method="post" action="/leads/<%= lead.id %>/retry"><button>أعد قراءة الطلب</button></form>
+        <% } %>
+        <details>
+          <summary>رفض الطلب</summary>
+          <form method="post" action="/leads/<%= lead.id %>/reject">
+            <label for="reason">السبب، للسجل فقط</label>
+            <input id="reason" name="reason" maxlength="300">
+            <button class="danger">ارفض الطلب</button>
+          </form>
+        </details>
+      </div>
+    <% } else if (lead.final_reply && lead.status !== 'rejected') { %>
+      <p class="final"><%= lead.final_reply %></p>
+    <% } else { %>
+      <p class="hint"><%= lead.status === 'rejected' ? 'رُفض الطلب ولم يُرسل رد.' : 'يُجهَّز الرد الآن. حدّث الصفحة بعد لحظات.' %></p>
+    <% } %>
+  </section>
+</div>
+
+<section class="log">
+  <h2>ما حدث</h2>
+  <ol>
+    <% for (const event of events) { %>
+    <li><time datetime="<%= event.at %>"><%= when(event.at) %></time> <%= labels.EVENT[event.action] ?? event.action %><% if (event.detail) { %><span><bdi><%= event.detail %></bdi></span><% } %></li>
+    <% } %>
+  </ol>
+</section>
+<%- include('partials/foot') %>

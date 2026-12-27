@@ -1,0 +1,25 @@
+<%- include('partials/head', { nav: 'report' }) %>
+<h1>التقرير اليومي</h1>
+<form class="day" method="get" action="/report">
+  <label for="day">اليوم</label>
+  <input id="day" name="day" type="date" value="<%= report.day %>" max="<%= today %>">
+  <button>اعرض</button>
+</form>
+<% if (!report.total) { %>
+<div class="empty"><p>لم تصل طلبات في هذا اليوم.</p></div>
+<% } else { %>
+<p class="told">
+  وصل <b><%= report.total %></b>، منها <b><%= report.strong %></b> قوية.
+  تم الرد على <b><%= report.answered %></b>، وينتظر <b><%= report.waiting %></b>، ورُفض <b><%= report.rejected %></b>.
+  <% if (report.minutesToDecision !== null) { %>نصف القرارات اتُّخذ خلال <b><%= report.minutesToDecision %></b> دقيقة أو أقل.<% } %>
+</p>
+<div class="tables">
+  <% for (const [name, rows] of [['الخدمة', report.byService], ['المدينة', report.byCity], ['المصدر', report.bySource]]) { %>
+  <table>
+    <thead><tr><th scope="col"><%= name %></th><th scope="col">العدد</th></tr></thead>
+    <tbody><% for (const row of rows) { %><tr><th scope="row"><bdi><%= row.name %></bdi></th><td><%= row.count %></td></tr><% } %></tbody>
+  </table>
+  <% } %>
+</div>
+<% } %>
+<%- include('partials/foot') %>

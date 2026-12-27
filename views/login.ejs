@@ -1,0 +1,12 @@
+<%- include('partials/head', { nav: false }) %>
+<section class="login">
+  <h1><%= company.name %></h1>
+  <p>ادخل لمراجعة طلبات العملاء واعتماد الردود.</p>
+  <% if (error) { %><p class="alert" role="alert"><%= error %></p><% } %>
+  <form method="post" action="/login">
+    <label for="password">كلمة المرور</label>
+    <input id="password" name="password" type="password" dir="ltr" autocomplete="current-password" required autofocus>
+    <button class="main">دخول</button>
+  </form>
+</section>
+<%- include('partials/foot') %>

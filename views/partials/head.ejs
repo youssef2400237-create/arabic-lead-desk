@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | <%= company.name %></title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<% if (locals.nav !== false) { %>
+<header class="bar">
+  <div class="bar-in">
+    <a class="bar-name" href="/"><%= company.name %></a>
+    <nav aria-label="الأقسام">
+      <a href="/" <%- locals.nav === 'leads' ? 'aria-current="page"' : '' %>>الطلبات</a>
+      <a href="/report" <%- locals.nav === 'report' ? 'aria-current="page"' : '' %>>التقرير اليومي</a>
+    </nav>
+    <form method="post" action="/logout"><button class="bar-out">خروج</button></form>
+  </div>
+</header>
+<% } %>
+<% if (locals.nav !== false && (aiMode === 'demo' || !sendingActive)) { %>
+<p class="mode">
+  <% if (aiMode === 'demo') { %>وضع تجريبي: القراءة والصياغة بقواعد ثابتة، من دون ذكاء اصطناعي. <% } %>
+  <% if (!sendingActive) { %>الإرسال غير مفعّل، والردود المعتمدة تُحفظ فقط.<% } %>
+</p>
+<% } %>
+<main>
